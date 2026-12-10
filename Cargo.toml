@@ -18,3 +18,11 @@ strum_macros = "0.26.2"
 rusqlite = { version = "0.31", optional = true }
 rs-plugin-common-interfaces = "0.11.0"
 regex = "1.10.4"
+
+# Debug builds keep file:line in backtraces, not full variable info, and dependencies
+# carry none: each build kept in target/ is several times smaller.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
